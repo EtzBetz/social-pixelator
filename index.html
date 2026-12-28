@@ -3,8 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath d='M0 0h2v1H1v1H0z'/%3E%3Cpath d='M2 2h1v1H2z' opacity='.4'/%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cstyle%3E@media(prefers-color-scheme:dark)%7Bpath%7Bfill:%23fff%7D%7D%3C/style%3E%3Cpath d='M0 0h2v1H1v1H0z'/%3E%3Cpath d='M2 2h1v1H2z' opacity='.4'/%3E%3C/svg%3E" />
     <title>Social Pixelator</title>
+    <script>
+      // Applies the chosen theme before the page is first drawn. ThemeSwitch.vue stores it.
+      try {
+        const theme = localStorage.getItem('social-pixelator:theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

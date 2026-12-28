@@ -1,11 +1,25 @@
 :root {
-  --surface: #fff;
-  --workspace: #e9ebed;
-  --ink: #16191c;
-  --ink-soft: #596067;
-  --line: #d3d7da;
-  --error: #b3261e;
-  /** Stands for transparency. */
+  // Follows the system, unless the user has picked a theme.
+  color-scheme: light dark;
+
+  &[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  &[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  --surface: light-dark(#fff, #1c1f22);
+  --workspace: light-dark(#e9ebed, #111315);
+  --hover: light-dark(#e9ebed, #2b2f33);
+  --ink: light-dark(#16191c, #eceef0);
+  --ink-soft: light-dark(#596067, #a3abb2);
+  --ink-faint: light-dark(#8b9299, #7c848c);
+  --line: light-dark(#d3d7da, #3a4046);
+  --error: light-dark(#b3261e, #ff9a90);
+  --focus: light-dark(#1c6fe0, #6ea8ff);
+  /** Stands for transparency. Part of the artwork, so it is the same in both themes. */
   --checker: repeating-conic-gradient(#d9dbdd 0 25%, #fff 0 50%);
 
   color: var(--ink);
@@ -44,7 +58,7 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid #1c6fe0;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -87,7 +101,7 @@ input[type='color'] {
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: var(--workspace);
+    background: var(--hover);
   }
 
   &[aria-pressed='true'],
@@ -97,7 +111,7 @@ input[type='color'] {
   }
 
   &:disabled {
-    color: #8b9299;
+    color: var(--ink-faint);
     cursor: default;
   }
 }
@@ -116,7 +130,7 @@ input[type='color'] {
   }
 
   &--primary:hover:not(:disabled) {
-    background: #343a40;
+    background: light-dark(#343a40, #c9ced3);
   }
 }
 

@@ -66,7 +66,7 @@ function onToggle(event: Event) {
     width: 12px;
     height: 12px;
     fill: none;
-    stroke: #8b9299;
+    stroke: var(--ink-faint);
     stroke-width: 1.5;
     transform: rotate(-90deg);
     transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.15s;

@@ -95,7 +95,7 @@ const fitText = computed(() => {
     font-variant-numeric: tabular-nums;
 
     &--highlighted:not([aria-pressed='true']) {
-      background: var(--workspace);
+      background: var(--hover);
     }
   }
 
@@ -121,7 +121,7 @@ const fitText = computed(() => {
     overflow: hidden;
     box-shadow: inset 1px 1px var(--chart-line);
 
-    --chart-line: rgb(22 25 28 / 0.24);
+    --chart-line: color-mix(in srgb, var(--ink) 24%, transparent);
 
     // The pixel is bigger than the chart: let it run out instead of ending at a false edge.
     &--cropped {
@@ -156,7 +156,7 @@ const fitText = computed(() => {
 
     &--highlighted {
       border: 1px solid var(--ink);
-      background: rgb(22 25 28 / 0.1);
+      background: color-mix(in srgb, var(--ink) 10%, transparent);
     }
   }
 

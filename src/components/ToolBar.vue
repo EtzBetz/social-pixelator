@@ -4,6 +4,7 @@ import { pixelatorKey } from '../composables/usePixelator'
 import { ProjectError } from '../engine/project'
 import { BRUSH_RANGES as ranges, type Tool, type View } from '../engine/settings'
 import RangeField from './RangeField.vue'
+import ThemeSwitch from './ThemeSwitch.vue'
 
 const pixelator = inject(pixelatorKey)!
 const { brush, settings, view, isColorTool, brushDiameter, canUndo, canRedo } = pixelator
@@ -74,6 +75,7 @@ function open() {
           Save project
         </button>
         <button class="button button--primary" type="button" @click="download">Download PNG</button>
+        <ThemeSwitch />
       </div>
     </div>
     <p v-if="error" class="toolbar__error" role="alert">{{ error }}</p>
@@ -133,13 +135,13 @@ function open() {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px 20px;
+    gap: 12px;
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
   }
 
   &__brush {
@@ -170,7 +172,8 @@ function open() {
     width: 26px;
     height: 26px;
     padding: 0;
-    border: 0;
+    // Keeps dark swatches visible on a dark toolbar.
+    border: 1px solid light-dark(transparent, rgb(255 255 255 / 0.22));
     cursor: pointer;
 
     &[aria-pressed='true'] {
