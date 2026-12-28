@@ -1,0 +1,152 @@
+:root {
+  --surface: #fff;
+  --workspace: #e9ebed;
+  --ink: #16191c;
+  --ink-soft: #596067;
+  --line: #d3d7da;
+  --error: #b3261e;
+  /** Stands for transparency. */
+  --checker: repeating-conic-gradient(#d9dbdd 0 25%, #fff 0 50%);
+
+  color: var(--ink);
+  background: var(--workspace);
+  font: 13px/1.4 system-ui, sans-serif;
+  accent-color: var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #1c6fe0;
+  outline-offset: 2px;
+}
+
+@mixin control {
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+}
+
+input[type='number'],
+select {
+  @include control;
+  width: 100%;
+  min-width: 0;
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='color'] {
+  padding: 0;
+  border: 1px solid var(--line);
+  background: none;
+  cursor: pointer;
+
+  &::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  &::-webkit-color-swatch {
+    border: 0;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+@mixin interactive {
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--workspace);
+  }
+
+  &[aria-pressed='true'],
+  &[aria-pressed='true']:hover {
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  &:disabled {
+    color: #8b9299;
+    cursor: default;
+  }
+}
+
+.button {
+  @include control;
+  @include interactive;
+  padding: 0 12px;
+  white-space: nowrap;
+
+  &--primary,
+  &--primary:hover:not(:disabled) {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  &--primary:hover:not(:disabled) {
+    background: #343a40;
+  }
+}
+
+.segments {
+  display: flex;
+  border: 1px solid var(--line);
+
+  button {
+    @include interactive;
+    height: 30px;
+    padding: 0 12px;
+    border: 0;
+    background: none;
+    white-space: nowrap;
+
+    & + button {
+      border-left: 1px solid var(--line);
+    }
+
+    @media (max-width: 480px) {
+      padding: 0 7px;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
